@@ -18,7 +18,7 @@ Find your change in this list. Each line says what to run or check, and links th
 - **A branch you only want to verify:** run the checks, and never the regeneration ([Check a checkout](#check-a-checkout)).
 - **A new part, the shared code, a new check, CI or the development setup:** the documentation pull request is planned with the change ([Documentation](#documentation)).
 - **Only the guides or the README:** the version stays. Run every command and example that you add or change, as written.
-- **The commits and the pull request:** one topic, signed commits, and no attribution lines for AI tools ([Commits and pull requests](#commits-and-pull-requests)).
+- **The commits and the pull request:** one topic and signed commits ([Commits and pull requests](#commits-and-pull-requests)).
 
 ## What this is
 
@@ -145,4 +145,4 @@ head_height = SCREW_HEAD.height
 - **Issues:** end the description with `Closes #N` when the pull request resolves issue N. For an issue that stays open, name the issue without a closing keyword, as in `Part of #N`.
 - **Signed commits:** sign every commit with GPG, `git commit -S`. `git log --show-signature -1` shows the signature of the last commit. A coding agent that can't sign stops and reports that, and doesn't commit unsigned.
 - **A robot's model:** if a robot's model has to change with yours, open the matching pull request in the robot's repository and link the two.
-- **AI tools:** no attribution lines for AI tools in commits or pull requests (`Co-Authored-By:` for a tool, "Generated with …"). No disclosure of AI use is needed.
+- **AI tools:** no disclosure of AI use is needed.
