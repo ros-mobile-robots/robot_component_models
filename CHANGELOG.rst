@@ -9,6 +9,8 @@ Changelog for package robot_component_models
   vents, the D-shaped encoder cover with the six-pin connector, as eight sub-parts. Dimensions
   from SparkFun's drawing DS-16413, from measurements of the motor made for Remo's design and
   from a motor measured with a caliper
+* CI's "ROS noetic, colcon" job installs colcon from ``packages.ros.org`` after checking
+  the SHA-256 checksum of the ``ros-apt-source`` package for Ubuntu Focal
 
 1.0.0 (2026-11-20)
 ------------------
