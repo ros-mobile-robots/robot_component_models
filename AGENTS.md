@@ -30,7 +30,7 @@ Display models of off-the-shelf components that robots carry, such as a laser sc
 | `generators/mesh_export.py`, `generators/manifest.py` | The writers of the STL, COLLADA and glTF files, and of `meshes/manifest.yaml` |
 | `meshes/` | Generated files. Change the generator, never the file |
 | `provenance/<part>.md` | Each model's sources, its frame, and what is simplified or estimated |
-| `scripts/` | The checks that CI runs (`check_meshes.py`, `check_install.py`, `check_millimetre_collada.py`, `check_millimetre_option.py`) and the README's pictures (`render_parts.py`) |
+| `scripts/` | The checks that CI runs (`check_meshes.py`, `check_install.py`, `check_millimetre_collada.py`, `check_millimetre_option.py`), the [colcon installer for CI's Noetic container](scripts/install_noetic_colcon.sh) and the README's pictures (`render_parts.py`) |
 
 ## Commands
 

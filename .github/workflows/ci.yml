@@ -92,7 +92,7 @@ jobs:
           - name: noetic, colcon
             distro: noetic
             ros_version: 1
-            setup: apt-get update && apt-get install -y python3-colcon-common-extensions
+            setup: bash ws/src/robot_component_models/scripts/install_noetic_colcon.sh
             build: colcon build --merge-install --install-base /tmp/install
             find: rospack find robot_component_models
           - name: humble, colcon

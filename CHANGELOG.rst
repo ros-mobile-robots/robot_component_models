@@ -12,6 +12,8 @@ Changelog for package robot_component_models
 * A display model of DiffBot's 25 mm swivel caster in three meshes for the mounting base,
   the swivelling fork and the wheel. Caliper measurements give a tread diameter of 25.5 mm
   and a height of 45 mm from the brass standoffs to the bottom of the tread
+* CI's "ROS noetic, colcon" job installs colcon from ``packages.ros.org`` after checking
+  the SHA-256 checksum of the ``ros-apt-source`` package for Ubuntu Focal
 
 1.0.0 (2026-11-20)
 ------------------
