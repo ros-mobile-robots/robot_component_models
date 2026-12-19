@@ -131,6 +131,16 @@ The comparison's last line gives the number of millimetre files that it checked 
 
 ### The ROS package check
 
+The job "ROS noetic, colcon" installs colcon from `packages.ros.org`. Run the [setup script](scripts/install_noetic_colcon.sh) only inside the disposable Noetic container. The script checks the SHA-256 checksum of the `ros-apt-source` package for Ubuntu Focal before replacing the container's ROS snapshot source. The job then builds the package, finds the installation with `rospack` and checks the installed files.
+
+```bash
+docker run --rm -v "$PWD":/ws/src/robot_component_models:ro -w /ws ros:noetic-ros-base bash -c '
+  bash src/robot_component_models/scripts/install_noetic_colcon.sh &&
+  source /opt/ros/noetic/setup.bash && colcon build --merge-install --install-base /tmp/install &&
+  source /tmp/install/setup.bash && rospack find robot_component_models &&
+  python3 src/robot_component_models/scripts/check_install.py /tmp/install 1'
+```
+
 The ROS 2 job builds and installs the package and checks the installed files:
 
 ```bash
