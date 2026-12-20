@@ -179,7 +179,7 @@ You're welcome to use AI tools. Whatever produced the change, you're its author 
 - Check every source you cite. Pull requests with invented sources or values are closed.
 - Keep the PR description and your review replies short and specific.
 
-You don't need to say whether you used AI. Please don't add attribution lines for AI tools to commits or pull requests, such as `Co-Authored-By:` for a tool or "Generated with …".
+You don't need to say whether you used AI.
 
 ## License
 
