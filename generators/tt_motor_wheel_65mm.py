@@ -32,6 +32,7 @@ from typing import Union
 import cadquery as cq
 from OCP.BRepBuilderAPI import BRepBuilderAPI_NurbsConvert
 
+from generators.fillets import fillet_arc
 from generators.mesh_export import Model
 from generators.mesh_export import phong
 from generators.mesh_export import SubPart
@@ -296,23 +297,16 @@ def round_corner(corner: Tuple[float, float], radius: float,
 
 
 def fillet_corner(corner: Tuple[float, float], radius: float,
-                  first: Tuple[float, float], second: Tuple[float, float]) -> List:
+                  first: Tuple[float, float], second: Tuple[float, float]) -> List[Union[
+                      Tuple[str, Tuple[float, float]],
+                      Tuple[str, Tuple[float, float], Tuple[float, float]]]]:
     """Return the path pieces that round a corner between two straight edges at any angle.
 
     first and second are the unit directions from the corner to the previous and the next
     point of the path. The pieces are ('line', end) and ('arc', middle, end) for revolve_path.
     """
-    cx, cz = corner
-    angle = math.acos(max(-1.0, min(1.0, first[0] * second[0] + first[1] * second[1])))
-    reach = radius / math.tan(angle / 2)
-    start = (cx + first[0] * reach, cz + first[1] * reach)
-    end = (cx + second[0] * reach, cz + second[1] * reach)
-    bx, bz = first[0] + second[0], first[1] + second[1]
-    length = math.hypot(bx, bz)
-    bx, bz = bx / length, bz / length
-    centre_distance = radius / math.sin(angle / 2)
-    middle = (cx + bx * (centre_distance - radius), cz + bz * (centre_distance - radius))
-    return [('line', start), ('arc', middle, end)]
+    arc = fillet_arc(corner, radius, first, second)
+    return [('line', arc.start), ('arc', arc.middle, arc.end)]
 
 
 def round_corner_by(corner: Tuple[float, float], reach: float,

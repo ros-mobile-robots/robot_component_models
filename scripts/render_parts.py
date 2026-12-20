@@ -15,6 +15,7 @@ import argparse
 import math
 import os
 import sys
+from types import ModuleType
 from typing import Dict
 from typing import List
 from typing import NamedTuple
@@ -28,6 +29,14 @@ from PIL import ImageDraw
 from PIL import ImageFont
 import vtk
 from vtk.util import numpy_support
+
+# Add the repository root for imports when Python runs scripts/render_parts.py directly.
+if not __package__:
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from generators import swivel_caster_25mm
+from generators import swivel_caster_30mm
+from generators.mesh_export import MM_TO_M
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MESHES = os.path.join(ROOT, 'meshes')
@@ -52,14 +61,22 @@ class PartView(NamedTuple):
     elevation: float
 
 
-# The caster's meshes as DiffBot's macro places them: the fork 1 mm behind the base's frame,
-# the wheel on the fork's axle (16 mm further back, 20 mm below the fork's top).
+def caster_view(caster: ModuleType, caption: str) -> PartView:
+    """Place the fork on the swivel axis and the wheel on the axle in the base frame."""
+    name = caster.__name__.rsplit('.', 1)[-1]
+    swivel_x = caster.SWIVEL_AXIS_X * MM_TO_M
+    axle_x = (caster.SWIVEL_AXIS_X + caster.AXLE_X) * MM_TO_M
+    axle_z = caster.AXLE_Z * MM_TO_M
+    placements = [
+        Placement(f'{name}/{name}_base.dae'),
+        Placement(f'{name}/{name}_wheel_support.dae', (swivel_x, 0.0, 0.0)),
+        Placement(f'{name}/{name}_wheel.dae', (axle_x, 0.0, axle_z))]
+    return PartView(caption, placements, -60.0, 15.0)
+
+
 PARTS: Dict[str, PartView] = {
-    'swivel_caster_30mm': PartView('Swivel caster', [
-        Placement('swivel_caster_30mm/swivel_caster_30mm_base.dae'),
-        Placement('swivel_caster_30mm/swivel_caster_30mm_wheel_support.dae', (-0.001, 0.0, 0.0)),
-        Placement('swivel_caster_30mm/swivel_caster_30mm_wheel.dae', (-0.017, 0.0, -0.020))],
-        -60.0, 15.0),
+    'swivel_caster_30mm': caster_view(swivel_caster_30mm, '30 mm caster'),
+    'swivel_caster_25mm': caster_view(swivel_caster_25mm, '25 mm caster'),
     'rplidar_a2': PartView('Laser scanner (RPLIDAR A2 size)',
                            [Placement('rplidar_a2/rplidar_a2.dae')], 25.0, 22.0),
     'rplidar_a1': PartView('Laser scanner (RPLIDAR A1 size)',
@@ -94,7 +111,7 @@ OVERVIEW_ROWS = [
      ('breadboard_400_point', 90.0), ('tt_motor_wheel_65mm', 180.0),
      ('dg01d_e_gearmotor', 180.0)],
     [('raspberry_pi_camera_v2', -90.0), ('teensy_4_0', 0.0), ('swivel_caster_30mm', -30.0),
-     ('rplidar_a2', -90.0), ('rplidar_a1', 55.0)],
+     ('swivel_caster_25mm', -30.0), ('rplidar_a2', -90.0), ('rplidar_a1', 55.0)],
 ]
 
 

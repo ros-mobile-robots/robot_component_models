@@ -10,6 +10,7 @@ mesh_export.Model objects. `python3 -m generators` writes all meshes and meshes/
 # package, a folder in meshes/ and a page in provenance/.
 PARTS = (
     'swivel_caster_30mm',
+    'swivel_caster_25mm',
     'rplidar_a2',
     'rplidar_a1',
     'raspberry_pi_4b',

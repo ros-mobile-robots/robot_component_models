@@ -9,6 +9,9 @@ Changelog for package robot_component_models
   vents, the D-shaped encoder cover with the six-pin connector, as eight sub-parts. Dimensions
   from SparkFun's drawing DS-16413, from measurements of the motor made for Remo's design and
   from a motor measured with a caliper
+* A display model of DiffBot's 25 mm swivel caster in three meshes for the mounting base,
+  the swivelling fork and the wheel. Caliper measurements give a tread diameter of 25.5 mm
+  and a height of 45 mm from the brass standoffs to the bottom of the tread
 * CI's "ROS noetic, colcon" job installs colcon from ``packages.ros.org`` after checking
   the SHA-256 checksum of the ``ros-apt-source`` package for Ubuntu Focal
 
