@@ -27,6 +27,7 @@ POST_CENTRES = {(caster.SWIVEL_AXIS_X + x, y)
 STANDOFF_LENGTH = 10.0
 CASTER_HEIGHT = 45.0
 WHEEL_DIAMETER = 25.5
+TREAD_SPAN = 43.0  # approximate span from the plate's front long edge to the back of the tread
 TREAD_WIDTH = 12.71  # likely across the white tread, contact with the hub is uncertain
 OUTER_ARM_SPAN = 18.0
 ARM_THICKNESS = 1.4
@@ -46,12 +47,12 @@ NOMINAL_CAP_RADIUS = 5.6  # half the estimated 11.2 diameter
 CAP_RADII_IN_TRACK = (6.0, 6.3)  # both enclose the underside probe in the outer step
 LIP_IN_SHOULDER = 9.85  # the edge round runs past the crowned shoulder's side contact
 PROBE_OFFSET = 0.2  # mm outside a face, so a misplaced face changes the distance
-RIM_BAND = 0.05  # bracket the faces on either side of the join, allowing the loft inset
+RIM_BAND = 0.05  # bracket each expected face above and below the cup rim
 DISTANCE_TOLERANCE = 0.001  # mm
 
 
 class CasterTest(unittest.TestCase):
-    """The caster at the inferred screw pitch, derived axle height and provisional trail."""
+    """The caster at the inferred screw pitch, derived axle height and estimated trail."""
 
     base: Dict[str, cq.Workplane]
     fork: Dict[str, cq.Workplane]
@@ -298,10 +299,12 @@ class CasterTest(unittest.TestCase):
     def test_arm_flares_follow_the_cup_at_the_rim_and_narrow_towards_the_fold(self) -> None:
         """Bound the rim step and check both walls halfway down each flare."""
         rim = caster.FORK_CUP[-1]
-        inner = rim.radius - ARM_THICKNESS / 2
-        outer = rim.radius + ARM_THICKNESS / 2
-        for z in (rim.z + RIM_BAND, rim.z - RIM_BAND):
-            self.assert_arm_faces(0, z, inner, outer)
+        cup_inner = rim.radius - ARM_THICKNESS / 2
+        cup_outer = rim.radius + ARM_THICKNESS / 2
+        self.assert_arm_faces(0, rim.z + RIM_BAND, cup_inner, cup_outer)
+        inner = cup_inner + caster.FORK_ROOT_INSET
+        outer = cup_outer - caster.FORK_ROOT_INSET
+        self.assert_arm_faces(0, rim.z - RIM_BAND, inner, outer)
         x = caster.FORK_FOLD_X / 2
         z = (rim.z + caster.FORK_ARM_OVERLAP + caster.FORK_ARM_FLAT_Z) / 2
         self.assert_arm_faces(x, z, (math.sqrt(inner ** 2 - x ** 2) + INNER_ARM_SPAN / 2) / 2,
@@ -316,9 +319,10 @@ class CasterTest(unittest.TestCase):
         centre_z = caster.FORK_BRIDGE_BOTTOM + ARM_THICKNESS - radius
         bend_y = OUTER_ARM_SPAN / 2 - radius + math.sqrt(radius ** 2 - (z - centre_z) ** 2)
         fold = caster.FORK_FOLD_X
+        arm_radius = rim.radius + ARM_THICKNESS / 2 - caster.FORK_ROOT_INSET
         for x in (fold + RIM_BAND, fold - RIM_BAND, fold - (radius - ARM_THICKNESS)):
-            cup_y = math.sqrt((rim.radius + ARM_THICKNESS / 2) ** 2 - x ** 2)
-            outer = max(cup_y, bend_y)
+            arm_y = math.sqrt(arm_radius ** 2 - x ** 2)
+            outer = max(arm_y, bend_y)
             for sign in (-1, 1):
                 inside = cq.Vector(x, sign * (outer - RIM_BAND), z)
                 outside = cq.Vector(x, sign * (outer + RIM_BAND), z)
@@ -379,6 +383,13 @@ class CasterTest(unittest.TestCase):
             self.assert_distance(self.arms, x, sign * math.sqrt(rim.radius ** 2 - x ** 2), z)
             y = sign * (OUTER_ARM_SPAN - ARM_THICKNESS) / 2
             self.assert_distance(self.arms, caster.AXLE_X, y, caster.AXLE_Z - tip - PROBE_OFFSET)
+
+    def test_axle_centre_matches_the_trail_estimated_from_the_tread_span(self) -> None:
+        """Compare the midpoint of the axle's x extremes with the position from the readings."""
+        expected_x = -round(TREAD_SPAN - PLATE_WIDTH / 2 - WHEEL_DIAMETER / 2, 1)
+        bounds = self.fork['axle'].solids().val().BoundingBox()
+        self.assertAlmostEqual((bounds.xmin + bounds.xmax) / 2, expected_x,
+                               delta=DISTANCE_TOLERANCE)
 
     def test_negative_y_axle_head_has_a_narrow_shoulder_and_a_rounded_dome(self) -> None:
         """Check the assumed large end's shoulder, measured diameter, edge round and rise."""

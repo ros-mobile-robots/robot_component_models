@@ -19,7 +19,7 @@ Frames (positions in mm, the files are in metres, z up):
   the shared bearing datum. The standoffs end at the chosen z = +15 mm. The swivel axis is at
   x = -1 mm (DiffBot's hub joint is 1 mm behind its base joint).
 - swivel_caster_25mm_wheel_support: the swivelling fork, its swivel axis at x = y = 0 and its
-  datum at z = 0. The axle is 17.25 mm below the datum with a provisional trail of 16 mm.
+  datum at z = 0. The axle is 17.25 mm below the datum with an estimated trail of 14.3 mm.
 - swivel_caster_25mm_wheel: the wheel, centred on its axle, the axle along y.
 """
 from enum import Enum
@@ -204,13 +204,17 @@ FORK_ARM_BEND_STEPS = 20      # choice of loft resolution
 FORK_ARM_ARC_STEPS = 16       # choice of samples across each face
 FORK_ARM_START_ANGLE = 40.0   # choice, degrees from +x, beyond the fillet for trimming
 FORK_ARM_OVERLAP = 0.4        # choice, extend both faces up into the cup wall
-FORK_ROOT_INSET = 0.02        # choice, keep the loft clear of coincident cup surfaces
+# Keep the loft clear of coincident cup surfaces and leave a strip at the rim wide enough
+# for a closed tessellation.
+FORK_ROOT_INSET = 0.05        # choice
 FORK_FOLD_BLEND = 3.0         # choice, ease the rim into the fold near the back of each arm
 
 CASTER_HEIGHT = 45.0          # caliper, open standoff ends to the bottom of the tread
 WHEEL_RADIUS = 25.5 / 2       # caliper, diameter across the tread at axle height
+TREAD_SPAN = 43.0  # approximate caliper span from the front long edge to the back of the tread
 AXLE_Z = STANDOFF_TOP_Z - CASTER_HEIGHT + WHEEL_RADIUS
-AXLE_X = -16.0                # provisional trail between the two estimates from the axle ends
+# Assume the swivel axis is midway between the plate's long edges.
+AXLE_X = -round(TREAD_SPAN - PLATE_SIZE.x / 2 - WHEEL_RADIUS, 1)
 AXLE_DIAMETER = 3.0           # choice
 AXLE_CLEARANCE = 0.1          # choice of radial clearance in the arms and wheel
 # Both end diameters were measured with a caliper. Estimate the profiles from those
@@ -742,7 +746,7 @@ FRAMES = {
         f'The swivel axis is at x = {SWIVEL_AXIS_X:g} mm, y = 0.'),
     'swivel_caster_25mm_wheel_support': (
         'Fork of the 25 mm caster. The swivel axis is at x = y = 0, the bearing datum at z = 0. '
-        f'The axle runs along y at x = {AXLE_X:g} mm (provisional), z = {AXLE_Z:g} mm.'),
+        f'The axle runs along y at x = {AXLE_X:g} mm (estimated), z = {AXLE_Z:g} mm.'),
     'swivel_caster_25mm_wheel': (
         'Wheel of the 25 mm caster. The origin is at the axle centre, the axle along y. '
         f'Tread radius {WHEEL_RADIUS:g} mm.'),
