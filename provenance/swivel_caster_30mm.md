@@ -78,7 +78,7 @@ The 30 mm model assumes a 10 mm standoff and a 30 mm tread diameter. Both dimens
 | Quantity | 30 mm estimate | 25 mm caster |
 |---|---|---|
 | Axle below the plate top | 25 mm (23.7 mm below the underside) | 22.25 mm derived from the overall height, standoff length and tread radius |
-| Trail | 16 mm | [Provisional 16 mm](swivel_caster_25mm.md#trail) |
+| Trail | 16 mm | [Estimated 14.3 mm](swivel_caster_25mm.md#trail) |
 | Mounting pitch | 24 × 30 mm | 23.5 × 29.5 mm inferred from the screw heads. The bare holes remain unmeasured. |
 | Gap between arms | 17.2 mm | 15.2 mm derived from the outside span and arm thickness |
 | Tread width | 12 mm | Tentative reading of 12.71 mm |

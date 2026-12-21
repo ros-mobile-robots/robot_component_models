@@ -143,34 +143,34 @@ parts:
             bounding_box_max: [0.014935, 0.019060, 0.015000]
             license_file: swivel_caster_25mm/swivel_caster_25mm_base.glb.license
       swivel_caster_25mm_wheel_support:
-        frame: "Fork of the 25 mm caster. The swivel axis is at x = y = 0, the bearing datum at z = 0. The axle runs along y at x = -16 mm (provisional), z = -17.25 mm."
+        frame: "Fork of the 25 mm caster. The swivel axis is at x = y = 0, the bearing datum at z = 0. The axle runs along y at x = -14.3 mm (estimated), z = -17.25 mm."
         sub_parts: [fork, axle]
         materials: [steel, axle]
         files:
           swivel_caster_25mm/swivel_caster_25mm_wheel_support.stl:
-            sha256: 9af704e1a36a475a4605695a562de9ecd616b0e5cf7a8818d125d0559a65ec45
-            bytes: 900784
+            sha256: 118d17b963ea883fde721e4d392b0c1a57f1bc0fe16da981e39edd82ab3afe0c
+            bytes: 905184
             units: metre
             up_axis: "Z"
-            triangles: 18014
-            bounding_box_min: [-0.020742, -0.012361, -0.022000]
+            triangles: 18102
+            bounding_box_min: [-0.019039, -0.012361, -0.021991]
             bounding_box_max: [0.012362, 0.012352, -0.000003]
             license_file: swivel_caster_25mm/swivel_caster_25mm_wheel_support.stl.license
           swivel_caster_25mm/swivel_caster_25mm_wheel_support.dae:
-            sha256: 24d7c8f35ed775e6b911f7ea114249285ceb5ee706a7b8a6d2e36f71db000b1f
-            bytes: 1154012
+            sha256: 681b05bf075a765ab93a603390a73cf822b367ad650132e79df72caa7ba89241
+            bytes: 1162293
             units: metre
             up_axis: "Z"
-            triangles: 18014
-            bounding_box_min: [-0.020742, -0.012361, -0.022000]
+            triangles: 18102
+            bounding_box_min: [-0.019039, -0.012361, -0.021991]
             bounding_box_max: [0.012362, 0.012352, -0.000003]
           swivel_caster_25mm/swivel_caster_25mm_wheel_support.glb:
-            sha256: b92707aa6b634008e9430f8103f6b85e2b8001eb4cd5c8356b1639563b60bf10
-            bytes: 372964
+            sha256: 23923ebec8df771ea01898dda8836f3fab1d6601e9ae9bc94383bcf1f3ad2b77
+            bytes: 375988
             units: metre
             up_axis: "Y (the root node turns the Z-up vertex data)"
-            triangles: 18014
-            bounding_box_min: [-0.020742, -0.012361, -0.022000]
+            triangles: 18102
+            bounding_box_min: [-0.019039, -0.012361, -0.021991]
             bounding_box_max: [0.012362, 0.012352, -0.000003]
             license_file: swivel_caster_25mm/swivel_caster_25mm_wheel_support.glb.license
       swivel_caster_25mm_wheel:

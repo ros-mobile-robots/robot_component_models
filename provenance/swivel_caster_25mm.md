@@ -6,7 +6,7 @@ The model's nominal wheel size is 25 mm. The [generator](../generators/swivel_ca
 
 The [30 mm caster](swivel_caster_30mm.md) is an earlier estimate made before the caster was measured. Its wheel radius comes from the 15 mm value in DiffBot's [`caster_wheel.yaml`](https://github.com/ros-mobile-robots/diffbot/blob/1e8955fdf66a927ebd4aa87968d1153fb5774cd2/diffbot_description/config/diffbot/caster_wheel.yaml).
 
-The [measurements](#measurements) set the wheel radius, axle height, mounting pattern and space between the arms. The [trail](#trail) is an estimate. Use the [mesh offsets](#frames) below to put the wheel on the axle.
+The [measurements](#measurements) set the wheel radius, axle height, mounting pattern and space between the arms. The model estimates the [trail](#trail) from the span to the back of the tread. Use the [mesh offsets](#frames) below to put the wheel on the axle.
 
 ## Frames
 
@@ -22,7 +22,7 @@ In the top view, trace the four mounting bores from the base origin at the red d
 |---|---|---|
 | `swivel_caster_25mm_base` | The swivel axis passes through (−1, 0, 0) at the bearing datum. The race cap and lower kingpin head extend below z = 0. | Fixed to the chassis |
 | `swivel_caster_25mm_wheel_support` | (−1, 0, 0) in the base frame, on the swivel axis at the fork's height datum | Swivels about z |
-| `swivel_caster_25mm_wheel` | Axle centre at (−16, 0, −17.25) in the fork frame, or (−17, 0, −17.25) in the base frame with the wheel straight back | Rolls about y |
+| `swivel_caster_25mm_wheel` | Axle centre at (−14.3, 0, −17.25) in the fork frame, or (−15.3, 0, −17.25) in the base frame with the wheel straight back | Rolls about y |
 
 ### DiffBot joint offsets
 
@@ -30,15 +30,15 @@ DiffBot's [caster macro](https://github.com/ros-mobile-robots/diffbot/blob/1e895
 
 - `rear_caster_base_joint` places `rear_caster_base_link` 76 mm behind and 4.5 mm above `chassis_link`. Its visual origin is 20 mm below the link.
 - `rear_caster_rotation_joint` places `rear_caster_rotation_link` 77 mm behind `chassis_link` at the same height as `rear_caster_base_link`. Its visual origin is also 20 mm below the link. The 1 mm difference along x puts the swivel axis at x = −1 in the base mesh.
-- `rear_caster_wheel_joint` places `rear_caster_wheel_link` 16 mm behind and 40 mm below the rotation link. The wheel visual is centred at that link's origin. This places its centre 20 mm below the fork mesh origin, **2.75 mm below the modelled axle**.
+- `rear_caster_wheel_joint` places `rear_caster_wheel_link` 16 mm behind and 40 mm below the rotation link. The wheel visual is centred at that link's origin, 20 mm below the fork mesh origin. With this fork, the wheel centre would be **1.7 mm behind and 2.75 mm below the modelled axle**.
 
-To centre the wheel on this axle with the two −20 mm visual offsets and zero wheel visual offset, the wheel joint would need to be at (−16, 0, −37.25) mm relative to the rotation link. The 37.25 mm combines the fork visual offset and the 17.25 mm drop to the axle.
+To centre the wheel on this axle with the two −20 mm visual offsets and zero wheel visual offset, the wheel joint would need to be at (−14.3, 0, −37.25) mm relative to the rotation link. The 37.25 mm combines the fork visual offset and the 17.25 mm drop to the axle.
 
 The [footprint and chassis joints](https://github.com/ros-mobile-robots/diffbot/blob/1e8955fdf66a927ebd4aa87968d1153fb5774cd2/diffbot_description/urdf/include/common_macros.urdf.xacro#L197-L270) and [front wheel settings](https://github.com/ros-mobile-robots/diffbot/blob/1e8955fdf66a927ebd4aa87968d1153fb5774cd2/diffbot_description/config/diffbot/front_wheel.yaml) put `chassis_link` at 33.3 − (−17) = 50.3 mm above `base_footprint`. Adding the swivel joint height and subtracting the drop to the aligned wheel centre and the radius gives 50.3 + 4.5 − 37.25 − 12.75 = 4.8 mm.
 
 ## Measurements
 
-The caliper jaws touched the following surfaces. For the height and front-to-axle readings the wheel pointed straight back, with its axle parallel to the long sides of the plate.
+For the height reading, the wheel pointed straight back, with its axle parallel to the long edges of the plate. The intended setup for the three spans was the same wheel position with one caliper jaw flat against the plate's front long edge, the 38.12 mm edge away from the wheel. The table lists the surfaces that the caliper jaws touched.
 
 | Quantity | Caliper contacts | Reading (mm) |
 |---|---|---:|
@@ -52,8 +52,10 @@ The caliper jaws touched the following surfaces. For the height and front-to-axl
 | Upper kingpin head diameter | Across the flat round head at the centre of the plate | 7.44 |
 | Fork width | Outer faces of both arms next to the axle, clear of the heads | 18 |
 | Arm thickness | Both faces of a single arm at its free edge | 1.4 |
-| Axle end diameters | Across each round end in turn | 9.3 and 7 |
-| Front edge to axle end | Front long edge of the plate to the far edge of one axle end | About 36, end uncertain |
+| Axle end diameters | Across each round end in turn | 7 (thin) and 9.3 (domed) |
+| Front edge to thin axle end | Front long edge to the back of the Ø7 mm end | 34.5 |
+| Front edge to domed axle end | Front long edge to the back of the Ø9.3 mm end | 36.5 |
+| Front edge to tread | Front long edge to the back of the tread | About 43 |
 
 The wheel radius follows from the measured diameter, 25.5 / 2 = 12.75 mm. The axle is 45 − 12.75 = 32.25 mm below the standoff ends and 22.25 mm below the plate top. That puts the axle at z = 15 − 32.25 = −17.25 mm. The plate top is 35 mm above the bottom of the tread.
 
@@ -61,7 +63,9 @@ The gap between the arms is 18 − 2 × 1.4 = 15.2 mm. Subtracting one head diam
 
 ### Trail
 
-The trail is the distance from the swivel axis back to the axle. To estimate it, subtract half the 31.87 mm plate dimension and the radius of the contacted axle end from the approximate 36 mm span. The larger end gives 15.4 mm and the smaller end gives 16.6 mm. The model uses **16 mm** provisionally. A repeat measurement that identifies the contacted end would distinguish the two estimates.
+Trail is the distance from the swivel axis back to the axle. The span from the plate's front long edge to the back of the tread was about 43 mm. The estimate assumes contact at the middle of the tread and a swivel axis midway between the plate's long edges. Subtracting half the plate width and half the tread diameter gives 43 − 31.87 / 2 − 25.5 / 2 = 14.315 mm. The model uses an estimated **14.3 mm**, rounded to one decimal place.
+
+A small turn of the fork changes the span to the middle of the tread very little. Turning the fork can increase the span to either axle end. The fork angle at each axle end reading is unknown.
 
 ## Meshes
 
@@ -100,10 +104,11 @@ The trail is the distance from the swivel axis back to the axle. To estimate it,
 ### Fork and axle
 
 - The estimated cup rim diameter of 24.7 mm uses the arm span for scale. The wheel diameter sets the scale for the estimated rim depth of 3.65 mm below the fork datum. The model assumes the 1.4 mm arm thickness also applies to the cup and bridge. Thickness varies through the curved arms.
-- The wheel diameter also sets the scale for the crease at x = −8 mm and the front diagonal, which would meet the rim at x = +5.5 mm before rounding. The estimated 3 mm round starts on the rim at (x, z) ≈ (+6.684, −3.650) mm and ends on the diagonal at (+4.635, −4.459) mm. The model extends the bend to z = −18 mm before trimming the arms. Each flare starts with a chosen 0.02 mm inset on each face and blends into the fold over the last 3 mm towards the crease.
+- The wheel diameter also sets the scale for the crease at x = −8 mm and the front diagonal, which would meet the rim at x = +5.5 mm before rounding. The estimated 3 mm round starts on the rim at (x, z) ≈ (+6.770, −3.650) mm and ends on the diagonal at (+4.616, −4.562) mm. The model extends the bend to z = −18 mm before trimming the arms. Each flare starts with a chosen 0.05 mm inset on each face. This leaves a strip wide enough for triangles to close the mesh at the cup rim. The flare blends into the fold over the last 3 mm towards the crease.
 - The bridge extends back to the axle. Using the wheel diameter for scale puts the underside at an estimated z = −3.75 mm in the fork frame. The tread reaches z = −4.5 mm, leaving 0.75 mm clearance. The outer bend radius, estimated at 2.5 mm from the arm span, leaves a 1.1 mm inside radius.
 - At the crease the outer face follows the cup into the bend, narrowing to the flat arm over 2.5 mm below the rim. The straight span, circular cutout of radius 10.7 mm and short overlap into each bend are modelling choices. A small ledge can remain near the fold.
-- Only the diameters of the axle ends were measured with a caliper. Their profiles and assignment to sides are estimates. The end diameters and outer arm span give the scale. The larger end on −y nearly fills the rounded arm tip, estimated at 4.75 mm in radius. The dome rises 1.9 mm above a Ø6.5 × 0.6 mm shoulder and has a 0.4 mm edge round. The model treats the shoulder as a washer. It may be integral to the head. The smaller end on +y projects 1.5 mm. A rolled rim around a flat Ø4.2 mm depression approximates its centre.
+- The [estimated trail](#trail) places the axle 14.3 mm behind the swivel axis.
+- The diameters of both axle ends and the spans to them were measured with a caliper. The end profiles and their assignment to sides are estimates. The end diameters and outer arm span give the scale. The larger end on −y nearly fills the rounded arm tip, estimated at 4.75 mm in radius. The dome rises 1.9 mm above a Ø6.5 × 0.6 mm shoulder and has a 0.4 mm edge round. The model treats the shoulder as a washer. The shoulder may be part of the head. The smaller end on +y projects 1.5 mm. A rolled rim around a flat Ø4.2 mm depression approximates its centre.
 
 ### Wheel and finish
 
@@ -114,8 +119,10 @@ The trail is the distance from the swivel axis back to the axle. To estimate it,
 
 ## Checks
 
-The caster tests build the three parts and centre the wheel on the axle. They check the standoff and hole pattern, screw heads, plate outline, bearing cap, arm bends, bridge, axle ends and wheel profile against the readings and design dimensions. When a distance must equal a target, the tests allow a difference of 0.001 mm. At selected sections of each flare, probes 0.05 mm either side of the expected face check for steel on one side and free space on the other. These are geometry checks, independent of caliper accuracy.
+The caster tests build the three parts and centre the wheel on the axle. One test uses the tread span, plate width and tread diameter to [estimate the trail](#trail). It compares the negative of the rounded estimate with the midpoint between the axle solid's minimum and maximum x coordinates.
+
+The tests also check the standoff and hole pattern, screw heads, plate outline, bearing cap, arm bends, bridge, axle ends and wheel profile against the readings and design dimensions. When a distance must equal a target, the tests allow a difference of 0.001 mm. At selected sections of each flare, probes 0.05 mm either side of the expected face check for steel on one side and free space on the other. These are geometry checks, independent of caliper accuracy.
 
 The tests check the gap between the fixed and swivelling steel with the wheel straight back. They require zero shared volume between the wheel and the steel fork and between the wheel and the axle. Separate cases check that the generator rejects a cap crowding the lower head or ball track, an arm or bridge touching the wheel, misplaced arms, a bend with no room to flatten, an edge round consuming the axle dome, a tread with no room for the crown or shoulders, and a dish reaching into the tread round.
 
-Direct measurements of the bare plate holes, hub width and dish depth would improve the fit estimates. A trail reading against an identified axle end would settle the wheel's fore and aft position.
+Direct measurements of the bare plate holes, hub width and dish depth would improve the fit estimates.
