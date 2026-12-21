@@ -49,10 +49,10 @@ The package installs data and its documentation: `meshes/` with the manifest, `p
      robot_component_models:
        type: git
        url: https://github.com/ros-mobile-robots/robot_component_models.git
-       version: 1.0.0
+       version: 1.1.0
    ```
 
-   Releases are tagged with their version, such as `1.0.0`. Pin a release's tag as the `version`, as in the example: a released file keeps its frame (see [Versioning](#versioning)).
+   Releases are tagged with their version. Pin a release's tag as the `version`, as in the example. A released file keeps its frame (see [Versioning](#versioning)).
 
 3. Import, build and source the workspace. In ROS 1 Noetic:
 
