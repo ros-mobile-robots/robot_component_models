@@ -7,6 +7,19 @@ Forthcoming
 * The package is in beta until version 2.0.0. Until then, a change can move a mesh's origin, turn
   its axes, move an attachment point, or rename or remove a file without a new version. This
   section lists each such change
+* Removed ``swivel_caster_30mm`` (``meshes/swivel_caster_30mm/``), an estimate of DiffBot's caster
+  from before it was measured. ``swivel_caster_25mm`` models the measured caster. It has another
+  wheel radius, other mounting holes and other joints, see its table of frames
+* ``swivel_caster_25mm_base``: the origin moved 1 mm back in x, onto the swivel axis and midway
+  between the four standoffs. In the base's frame, the swivel axis was at x = -1 mm and is now at
+  x = 0. The standoffs' centres were at x = -12.75 mm and +10.75 mm and are now at x = -11.75 mm
+  and +11.75 mm. For a URDF in which the fork's joint hangs on the base's link and the link frames
+  are the mesh frames: move the base's joint 1 mm back along the base's x, and change the x of the
+  fork's joint from -1 mm to 0. The caster then stays where it was, and the wheel's joint stays at
+  (-14.3, 0, -17.25) mm from the fork. For a URDF that attaches the fork to the chassis, move
+  the base's joint 1 mm back and leave the fork's joint. In both cases, the base's visual keeps
+  its origin. A collision shape, an inertia or another joint on the base's link moves back with
+  the link. To keep it in place, add 1 mm to its x
 
 1.1.0 (2026-12-21)
 ------------------

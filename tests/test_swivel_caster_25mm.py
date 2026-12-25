@@ -22,8 +22,8 @@ TOP_SCREW_DIAMETER = 5.0
 KINGPIN_HEAD_DIAMETER = 7.44
 HALF_PITCH_X = (28.5 - TOP_SCREW_DIAMETER) / 2
 HALF_PITCH_Y = (34.5 - TOP_SCREW_DIAMETER) / 2
-POST_CENTRES = {(caster.SWIVEL_AXIS_X + x, y)
-                for x in (-HALF_PITCH_X, HALF_PITCH_X) for y in (-HALF_PITCH_Y, HALF_PITCH_Y)}
+POST_CENTRES = {(x, y) for x in (-HALF_PITCH_X, HALF_PITCH_X)
+                for y in (-HALF_PITCH_Y, HALF_PITCH_Y)}
 STANDOFF_LENGTH = 10.0
 CASTER_HEIGHT = 45.0
 WHEEL_DIAMETER = 25.5
@@ -95,6 +95,18 @@ class CasterTest(unittest.TestCase):
             centres.add((round(bounds.center.x, 3), round(bounds.center.y, 3)))
         self.assertEqual(centres, POST_CENTRES)
 
+    def test_base_origin_is_on_the_swivel_axis_midway_between_the_standoffs(self) -> None:
+        """Compare the middle of the bearing balls and of the standoffs with x = y = 0."""
+        balls = [solid for solid in self.base['steel'].solids().vals()
+                 if solid.BoundingBox().xlen < 2 * caster.BALL_DIAMETER]
+        posts = self.base['brass'].solids().vals()
+        self.assertEqual((len(balls), len(posts)), (caster.BALLS, 4))
+        for solids in (balls, posts):
+            centres = [solid.BoundingBox().center for solid in solids]
+            for middle in (sum(centre.x for centre in centres) / len(centres),
+                           sum(centre.y for centre in centres) / len(centres)):
+                self.assertAlmostEqual(middle, 0.0, delta=DISTANCE_TOLERANCE)
+
     def test_standoffs_have_open_blind_bores_at_the_chassis_ends(self) -> None:
         """Probe each opening, its cylindrical wall and the floor of its bore."""
         posts = self.base['brass'].val()
@@ -122,10 +134,10 @@ class CasterTest(unittest.TestCase):
         self.assertAlmostEqual(bounds.xlen, PLATE_WIDTH, delta=DISTANCE_TOLERANCE)
         self.assertAlmostEqual(bounds.ylen, PLATE_LENGTH, delta=DISTANCE_TOLERANCE)
         for sign in (-1, 1):
-            x = caster.SWIVEL_AXIS_X + sign * (PLATE_WIDTH / 2 + PROBE_OFFSET)
+            x = sign * (PLATE_WIDTH / 2 + PROBE_OFFSET)
             for y in (-PLATE_LENGTH / 4, 0, PLATE_LENGTH / 4):
                 self.assert_distance(self.plate, x, y, caster.PLATE_MIDDLE_Z)
-            self.assert_distance(self.plate, caster.SWIVEL_AXIS_X, sign * PLATE_LENGTH / 2,
+            self.assert_distance(self.plate, 0, sign * PLATE_LENGTH / 2,
                                  caster.PLATE_MIDDLE_Z, caster.PLATE_SIDE_CUT)
 
     def test_scallops_turn_into_the_lugs_on_rounds(self) -> None:
@@ -138,14 +150,14 @@ class CasterTest(unittest.TestCase):
         gap = math.hypot(centre_x - half_chord, corner) - corner
         for x in (-half_chord, half_chord):
             for y in (-PLATE_LENGTH / 2, PLATE_LENGTH / 2):
-                self.assert_distance(self.plate, caster.SWIVEL_AXIS_X + x, y,
+                self.assert_distance(self.plate, x, y,
                                      caster.PLATE_MIDDLE_Z, gap)
 
     def test_race_shoulder_has_steel_just_inside_both_plate_faces(self) -> None:
         """Look for steel just inside both faces on the race side of the join."""
         shoulder = caster.PLATE_RACE[0].radius
         for sign in (-1, 1):
-            x = caster.SWIVEL_AXIS_X + sign * (shoulder - RIM_BAND)
+            x = sign * (shoulder - RIM_BAND)
             for z in (caster.PLATE_TOP_Z - RIM_BAND, caster.PLATE_BOTTOM_Z + RIM_BAND):
                 self.assertTrue(self.plate.isInside(cq.Vector(x, 0, z)))
 
@@ -153,7 +165,7 @@ class CasterTest(unittest.TestCase):
         """Probe opposite flanks of the upper head above the centre of the race."""
         z = caster.PLATE_TOP_Z - caster.PLATE_RACE[-1].drop + caster.KINGPIN_HEAD.height / 2
         for sign in (-1, 1):
-            x = caster.SWIVEL_AXIS_X + sign * (KINGPIN_HEAD_DIAMETER / 2 + PROBE_OFFSET)
+            x = sign * (KINGPIN_HEAD_DIAMETER / 2 + PROBE_OFFSET)
             self.assert_distance(self.plate, x, 0, z)
 
     def test_lug_heads_use_the_assumed_top_screw_diameter_and_have_cross_recesses(self) -> None:
@@ -177,18 +189,18 @@ class CasterTest(unittest.TestCase):
         floor = caster.FORK_CUP[0].z - ARM_THICKNESS / 2
         gap = caster.RACE_CAP[0].drop
         radius = caster.FORK_CUP[1].radius  # on the flat floor, clear of the shaft
-        x = caster.SWIVEL_AXIS_X + radius
+        x = radius
         self.assert_distance(self.plate, x, 0, floor - gap / 2, gap / 2)
         self.assert_distance(self.arms, radius, 0, floor - gap / 2, gap / 2)
         bottom = caster.LOWER_HEAD_BOTTOM_Z
         self.assert_distance(self.plate, x, 0, bottom - PROBE_OFFSET)
         for outer, inner in zip(caster.RACE_CAP, caster.RACE_CAP[1:]):
             if outer.drop == inner.drop:
-                x = caster.SWIVEL_AXIS_X + (outer.radius + inner.radius) / 2
+                x = (outer.radius + inner.radius) / 2
                 self.assert_distance(self.plate, x, 0, floor - outer.drop - RIM_BAND, RIM_BAND)
         height = floor - caster.RACE_CAP[-1].drop - bottom
         self.assertGreaterEqual(height, caster.LOWER_HEAD_MIN_HEIGHT)
-        x = caster.SWIVEL_AXIS_X + caster.LOWER_HEAD_RADIUS + RIM_BAND
+        x = caster.LOWER_HEAD_RADIUS + RIM_BAND
         self.assert_distance(self.plate, x, 0, bottom + 3 * height / 4, RIM_BAND)
 
     def test_cup_underside_clears_the_nominal_cap_but_enters_a_wider_step(self) -> None:
@@ -196,14 +208,14 @@ class CasterTest(unittest.TestCase):
         top, bottom = caster.RACE_CAP[:2]
         floor = caster.FORK_CUP[0].z - ARM_THICKNESS / 2
         z = floor - top.drop - (bottom.drop - top.drop) / 4
-        x = caster.SWIVEL_AXIS_X + NOMINAL_CAP_RADIUS + PROBE_OFFSET
+        x = NOMINAL_CAP_RADIUS + PROBE_OFFSET
         self.assert_distance(self.plate, x, 0, z)
         self.assertFalse(self.arms.isInside(cq.Vector(NOMINAL_CAP_RADIUS, 0, z)))
         self.assertTrue(self.arms.isInside(cq.Vector(min(CAP_RADII_IN_TRACK) - RIM_BAND, 0, z)))
 
     def test_fork_clears_the_fixed_steel_with_the_wheel_straight_back(self) -> None:
-        """Place the fork on the swivel axis and check the gap with the wheel straight back."""
-        steel = self.fork['steel'].translate((caster.SWIVEL_AXIS_X, 0, 0))
+        """Put the fork's origin on the base's and check the gap with the wheel straight back."""
+        steel = self.fork['steel']
         self.assertEqual(len(steel.solids().vals()), 1)
         self.assertTrue(steel.val().isValid())
         self.assertGreater(self.base['steel'].val().distance(steel.val()), DISTANCE_TOLERANCE)

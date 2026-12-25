@@ -5,7 +5,7 @@
 Run from the repository's root, with the packages of generators/requirements.txt:
 
   python3 -m generators                       write all meshes and the manifest
-  python3 -m generators swivel_caster_30mm    write one part's meshes, not the manifest
+  python3 -m generators swivel_caster_25mm    write one part's meshes, not the manifest
   python3 -m generators --check               regenerate into a temporary folder, compare
   python3 -m generators --check --keep DIR    regenerate into the new folder DIR, compare,
                                               and keep the regenerated files there

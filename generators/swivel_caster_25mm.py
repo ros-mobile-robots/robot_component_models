@@ -11,13 +11,12 @@ the lower ball track, a stepped race cap and the kingpin's flat lower head insid
 sides the cup's wall runs into two arms joined by a fold above the tread. The axle ends are
 modelled as a rolled rim and a dome on a washer. Dimensions measured with a caliper on DiffBot's
 caster set the scale for the estimates. A Tente bearing section guides the internal layout.
-DiffBot's caster macro and caster_wheel.yaml set the base and swivel frames.
 See provenance/swivel_caster_25mm.md.
 
 Frames (positions in mm, the files are in metres, z up):
 - swivel_caster_25mm_base: the fixed part, with standoffs, plate, bearing and kingpin. z = 0 is
   the shared bearing datum. The standoffs end at the chosen z = +15 mm. The swivel axis is at
-  x = -1 mm (DiffBot's hub joint is 1 mm behind its base joint).
+  x = y = 0, midway between the four standoffs.
 - swivel_caster_25mm_wheel_support: the swivelling fork, its swivel axis at x = y = 0 and its
   datum at z = 0. The axle is 17.25 mm below the datum with an estimated trail of 14.3 mm.
 - swivel_caster_25mm_wheel: the wheel, centred on its axle, the axle along y.
@@ -126,9 +125,7 @@ class TreadShoulder(NamedTuple):
 
 # ---------------------------------------------------------------------------------------------
 # Parameters in mm. Caliper readings refer to DiffBot's caster.
-# The base and swivel offsets follow DiffBot's caster_wheel.yaml and caster macro.
 # ---------------------------------------------------------------------------------------------
-SWIVEL_AXIS_X = -1.0          # in the base's frame: hub joint dx -0.077 minus base dx -0.076
 STANDOFF_TOP_Z = 15.0         # choice of mounting plane relative to the bearing datum
 STANDOFF_LENGTH = 10.0        # caliper, brass end to end
 PLATE_TOP_Z = STANDOFF_TOP_Z - STANDOFF_LENGTH
@@ -370,8 +367,6 @@ def revolve_path(start: Tuple[float, float], pieces: Sequence[PathPiece],
     return wp.close().revolve(360, (0, 0, 0), (0, 1, 0))
 
 
-# Keep local copies of union_all, volume and disc so the released 30 mm generator stays
-# frozen and neither caster depends on the other for its geometry.
 def union_all(shapes: Sequence[cq.Workplane]) -> cq.Workplane:
     """Return the union of the shapes."""
     result = shapes[0]
@@ -421,10 +416,9 @@ def volume(shape: cq.Workplane) -> float:
     return sum(solid.Volume() for solid in shape.solids().vals())
 
 
-def disc(diameter: float, z0: float, height: float,
-         x: float = 0.0, y: float = 0.0) -> cq.Workplane:
-    """Return a vertical cylinder from z0 up by height."""
-    return cq.Workplane('XY', origin=(x, y, z0)).circle(diameter / 2).extrude(height)
+def disc(diameter: float, z0: float, height: float, y: float = 0.0) -> cq.Workplane:
+    """Return a vertical cylinder at x = 0 from z0 up by height."""
+    return cq.Workplane('XY', origin=(0.0, y, z0)).circle(diameter / 2).extrude(height)
 
 
 def lug_screw_head(x: float, y: float) -> cq.Workplane:
@@ -445,23 +439,23 @@ def lug_screw_head(x: float, y: float) -> cq.Workplane:
 
 def mounting_plate(holes: Sequence[Tuple[float, float]]) -> cq.Workplane:
     """Return the pressed plate with straight long edges and scalloped short edges."""
-    plate = (cq.Workplane('XY', origin=(SWIVEL_AXIS_X, 0, PLATE_BOTTOM_Z))
+    plate = (cq.Workplane('XY', origin=(0, 0, PLATE_BOTTOM_Z))
              .rect(*PLATE_SIZE).extrude(PLATE_THICKNESS))
     start = PLATE_BOTTOM_Z - TOOL_MARGIN
     depth = PLATE_THICKNESS + 2 * TOOL_MARGIN
     cut_y = PLATE_SIZE.y / 2 + PLATE_CUT_RADIUS - PLATE_SIDE_CUT
     for y in (-cut_y, cut_y):
-        plate = plate.cut(disc(2 * PLATE_CUT_RADIUS, start, depth, SWIVEL_AXIS_X, y))
+        plate = plate.cut(disc(2 * PLATE_CUT_RADIUS, start, depth, y=y))
     # Round the four lugs and both ends of each scallop in the same operation.
     plate = plate.edges('|Z').fillet(PLATE_CORNER_RADIUS)
     plate = plate.cut(cq.Workplane('XY', origin=(0, 0, start))
                       .pushPoints(holes).circle(PLATE_HOLE_DIAMETER / 2).extrude(depth))
-    plate = plate.cut(disc(2 * PLATE_RACE[0].radius, start, depth, x=SWIVEL_AXIS_X))
+    plate = plate.cut(disc(2 * PLATE_RACE[0].radius, start, depth))
     race = sheet([ProfilePoint(node.radius, PLATE_MIDDLE_Z - node.drop) for node in PLATE_RACE],
                  PLATE_THICKNESS)
     if volume(race.intersect(ball(BALL_CIRCLE_RADIUS))) > 0:
         raise ValueError("the balls must stay clear of the plate's raceway")
-    return plate.union(race.translate((SWIVEL_AXIS_X, 0, 0)))
+    return plate.union(race)
 
 
 def race_cap() -> cq.Workplane:
@@ -488,13 +482,13 @@ def kingpin() -> cq.Workplane:
         *round_corner((radius, head_top), KINGPIN_HEAD_ROUND, (0, -1), (-1, 0)),
         line(0, head_top)])
     shaft = disc(KINGPIN_DIAMETER, LOWER_HEAD_BOTTOM_Z, centre_top - LOWER_HEAD_BOTTOM_Z)
-    return head.union(shaft).union(race_cap()).translate((SWIVEL_AXIS_X, 0, 0))
+    return head.union(shaft).union(race_cap())
 
 
 def ball_row() -> cq.Workplane:
     """Space the bearing balls evenly around the swivel axis."""
     angles = [2 * math.pi * k / BALLS for k in range(BALLS)]
-    return union_all([ball(SWIVEL_AXIS_X + BALL_CIRCLE_RADIUS * math.cos(angle))
+    return union_all([ball(BALL_CIRCLE_RADIUS * math.cos(angle))
                       .translate((0, BALL_CIRCLE_RADIUS * math.sin(angle), 0))
                       for angle in angles])
 
@@ -502,8 +496,7 @@ def ball_row() -> cq.Workplane:
 def make_base() -> Dict[str, cq.Workplane]:
     """Assemble the fixed steel parts and the four brass standoffs."""
     check_parameters()
-    holes = [(SWIVEL_AXIS_X + sx * PLATE_HOLES.x, sy * PLATE_HOLES.y)
-             for sx in (-1, 1) for sy in (-1, 1)]
+    holes = [(sx * PLATE_HOLES.x, sy * PLATE_HOLES.y) for sx in (-1, 1) for sy in (-1, 1)]
     steel = mounting_plate(holes).union(kingpin()).union(ball_row())
     for x, y in holes:
         steel = steel.union(lug_screw_head(x, y))
@@ -743,7 +736,7 @@ FRAMES = {
     'swivel_caster_25mm_base': (
         'Base of the 25 mm caster. The bearing datum is at z = 0. '
         f'The standoffs end at the mounting plane z = {STANDOFF_TOP_Z:+g} mm. '
-        f'The swivel axis is at x = {SWIVEL_AXIS_X:g} mm, y = 0.'),
+        'The swivel axis is at x = y = 0, midway between the standoffs.'),
     'swivel_caster_25mm_wheel_support': (
         'Fork of the 25 mm caster. The swivel axis is at x = y = 0, the bearing datum at z = 0. '
         f'The axle runs along y at x = {AXLE_X:g} mm (estimated), z = {AXLE_Z:g} mm.'),

@@ -8,139 +8,41 @@
 package: robot_component_models
 license: BSD-3-Clause
 parts:
-  swivel_caster_30mm:
-    title: "Swivel caster with a 30 mm wheel (DiffBot)"
-    generator: generators/swivel_caster_30mm.py
-    provenance: provenance/swivel_caster_30mm.md
-    meshes:
-      swivel_caster_30mm_base:
-        frame: "z = 0 at the swivel bearing's lower face, the standoffs' tops at z = +15 mm (the chassis), the swivel axis at x = -1 mm, y = 0."
-        sub_parts: [plate, standoffs]
-        materials: [steel, brass]
-        files:
-          swivel_caster_30mm/swivel_caster_30mm_base.stl:
-            sha256: a147c31456b9978f972ea3f033f317b96c5baea447a8e1980464859ad574553c
-            bytes: 1611784
-            units: metre
-            up_axis: "Z"
-            triangles: 32234
-            bounding_box_min: [-0.017000, -0.019000, -0.003300]
-            bounding_box_max: [0.015000, 0.019000, 0.015000]
-            license_file: swivel_caster_30mm/swivel_caster_30mm_base.stl.license
-          swivel_caster_30mm/swivel_caster_30mm_base.dae:
-            sha256: a7cd35085338de7097bfb97b9d6098163114d0f815f216ca9b337937df9280a9
-            bytes: 2097155
-            units: metre
-            up_axis: "Z"
-            triangles: 32234
-            bounding_box_min: [-0.017000, -0.019000, -0.003300]
-            bounding_box_max: [0.015000, 0.019000, 0.015000]
-          swivel_caster_30mm/swivel_caster_30mm_base.glb:
-            sha256: 600332044ea35e4a97db7dbe69f51d83f9cfdf8f53ec7d6c4ad2d5a7a050dc4a
-            bytes: 656100
-            units: metre
-            up_axis: "Y (the root node turns the Z-up vertex data)"
-            triangles: 32234
-            bounding_box_min: [-0.017000, -0.019000, -0.003300]
-            bounding_box_max: [0.015000, 0.019000, 0.015000]
-            license_file: swivel_caster_30mm/swivel_caster_30mm_base.glb.license
-      swivel_caster_30mm_wheel_support:
-        frame: "The swivel axis at x = y = 0, the fork's top at z = 0, the wheel axle at x = -16 mm, z = -20 mm along y."
-        sub_parts: [fork, axle]
-        materials: [steel, axle]
-        files:
-          swivel_caster_30mm/swivel_caster_30mm_wheel_support.stl:
-            sha256: 6639c9cf321866a3408aa060653de8734f593aaa79dcbb151d4a266088c85e43
-            bytes: 629684
-            units: metre
-            up_axis: "Z"
-            triangles: 12592
-            bounding_box_min: [-0.020750, -0.012250, -0.024748]
-            bounding_box_max: [0.012262, 0.012259, -0.000003]
-            license_file: swivel_caster_30mm/swivel_caster_30mm_wheel_support.stl.license
-          swivel_caster_30mm/swivel_caster_30mm_wheel_support.dae:
-            sha256: 43bf30f2b395ac6c3d7ff90bd93d82d6c84366d52a7d227d6b0dc3470eb5edbe
-            bytes: 845748
-            units: metre
-            up_axis: "Z"
-            triangles: 12592
-            bounding_box_min: [-0.020750, -0.012250, -0.024748]
-            bounding_box_max: [0.012262, 0.012259, -0.000003]
-          swivel_caster_30mm/swivel_caster_30mm_wheel_support.glb:
-            sha256: de50fc10a92ed663fd8db1d5dd9caf1b5cd5fcc5eede65d1bad875b775c55135
-            bytes: 279872
-            units: metre
-            up_axis: "Y (the root node turns the Z-up vertex data)"
-            triangles: 12592
-            bounding_box_min: [-0.020750, -0.012250, -0.024748]
-            bounding_box_max: [0.012262, 0.012259, -0.000003]
-            license_file: swivel_caster_30mm/swivel_caster_30mm_wheel_support.glb.license
-      swivel_caster_30mm_wheel:
-        frame: "Centred on the wheel's axle, the axle along y. Radius 15 mm."
-        sub_parts: [wheel]
-        materials: [wheel]
-        files:
-          swivel_caster_30mm/swivel_caster_30mm_wheel.stl:
-            sha256: bdd1407e49dbb304a82fdcadcd97ee78220a7c1f3ae033398d82cac1281ad413
-            bytes: 278684
-            units: metre
-            up_axis: "Z"
-            triangles: 5572
-            bounding_box_min: [-0.014985, -0.007800, -0.014996]
-            bounding_box_max: [0.015000, 0.007800, 0.014996]
-            license_file: swivel_caster_30mm/swivel_caster_30mm_wheel.stl.license
-          swivel_caster_30mm/swivel_caster_30mm_wheel.dae:
-            sha256: d2a0daee3662eb96ed7395ef03795f7390457254430e83c84313e917592fa1f2
-            bytes: 351561
-            units: metre
-            up_axis: "Z"
-            triangles: 5572
-            bounding_box_min: [-0.014985, -0.007800, -0.014996]
-            bounding_box_max: [0.015000, 0.007800, 0.014996]
-          swivel_caster_30mm/swivel_caster_30mm_wheel.glb:
-            sha256: d1be8004bdcc2e57793fd2e3f673b728b56e26ae4932ad768b0d922f78281126
-            bytes: 120812
-            units: metre
-            up_axis: "Y (the root node turns the Z-up vertex data)"
-            triangles: 5572
-            bounding_box_min: [-0.014985, -0.007800, -0.014996]
-            bounding_box_max: [0.015000, 0.007800, 0.014996]
-            license_file: swivel_caster_30mm/swivel_caster_30mm_wheel.glb.license
   swivel_caster_25mm:
     title: "Swivel caster with a 25 mm wheel (DiffBot)"
     generator: generators/swivel_caster_25mm.py
     provenance: provenance/swivel_caster_25mm.md
     meshes:
       swivel_caster_25mm_base:
-        frame: "Base of the 25 mm caster. The bearing datum is at z = 0. The standoffs end at the mounting plane z = +15 mm. The swivel axis is at x = -1 mm, y = 0."
+        frame: "Base of the 25 mm caster. The bearing datum is at z = 0. The standoffs end at the mounting plane z = +15 mm. The swivel axis is at x = y = 0, midway between the standoffs."
         sub_parts: [plate, standoffs]
         materials: [steel, brass]
         files:
           swivel_caster_25mm/swivel_caster_25mm_base.stl:
-            sha256: d8fb585358930aee5cfc7359ee9c7b0f1d83663851f762bfcdb6ee59c366a3d2
-            bytes: 1471884
+            sha256: a402f1f3ca3bb5bb35e5faef9aca8ac70925d32617523acad2660663d127f9a0
+            bytes: 1609684
             units: metre
             up_axis: "Z"
-            triangles: 29436
-            bounding_box_min: [-0.016935, -0.019060, -0.003300]
-            bounding_box_max: [0.014935, 0.019060, 0.015000]
+            triangles: 32192
+            bounding_box_min: [-0.015935, -0.019060, -0.003300]
+            bounding_box_max: [0.015935, 0.019060, 0.015000]
             license_file: swivel_caster_25mm/swivel_caster_25mm_base.stl.license
           swivel_caster_25mm/swivel_caster_25mm_base.dae:
-            sha256: f9944375c32e1823a5a8d37423a4ea5c0198c576ae287414554d2f9ea361dbe4
-            bytes: 1913706
+            sha256: ec1df88ad0b8319cea72379c98cefb5af12365fa79f144400aa45750aa67fbce
+            bytes: 2087748
             units: metre
             up_axis: "Z"
-            triangles: 29436
-            bounding_box_min: [-0.016935, -0.019060, -0.003300]
-            bounding_box_max: [0.014935, 0.019060, 0.015000]
+            triangles: 32192
+            bounding_box_min: [-0.015935, -0.019060, -0.003300]
+            bounding_box_max: [0.015935, 0.019060, 0.015000]
           swivel_caster_25mm/swivel_caster_25mm_base.glb:
-            sha256: bd98f5bc68a797a46ecd43421c9d05aea31a7e20554a5d1fe3a1cc3520168bcb
-            bytes: 601272
+            sha256: 1c3d7970e168db50b3de6a470b5031455e17c20b2299296d00aa78af19ac323d
+            bytes: 651096
             units: metre
             up_axis: "Y (the root node turns the Z-up vertex data)"
-            triangles: 29436
-            bounding_box_min: [-0.016935, -0.019060, -0.003300]
-            bounding_box_max: [0.014935, 0.019060, 0.015000]
+            triangles: 32192
+            bounding_box_min: [-0.015935, -0.019060, -0.003300]
+            bounding_box_max: [0.015935, 0.019060, 0.015000]
             license_file: swivel_caster_25mm/swivel_caster_25mm_base.glb.license
       swivel_caster_25mm_wheel_support:
         frame: "Fork of the 25 mm caster. The swivel axis is at x = y = 0, the bearing datum at z = 0. The axle runs along y at x = -14.3 mm (estimated), z = -17.25 mm."

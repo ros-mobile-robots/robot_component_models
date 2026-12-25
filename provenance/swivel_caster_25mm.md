@@ -4,37 +4,27 @@
 
 The model's nominal wheel size is 25 mm. The [generator](../generators/swivel_caster_25mm.py) uses the **measured tread diameter of 25.5 mm**. The caster stands 45 mm from the open ends of the brass standoffs to the bottom of the tread. Both dimensions were measured with a caliper on DiffBot's caster, off the robot.
 
-The [30 mm caster](swivel_caster_30mm.md) is an earlier estimate made before the caster was measured. Its wheel radius comes from the 15 mm value in DiffBot's [`caster_wheel.yaml`](https://github.com/ros-mobile-robots/diffbot/blob/1e8955fdf66a927ebd4aa87968d1153fb5774cd2/diffbot_description/config/diffbot/caster_wheel.yaml).
-
 The [measurements](#measurements) set the wheel radius, axle height, mounting pattern and space between the arms. The model estimates the [trail](#trail) from the span to the back of the tread. Use the [mesh offsets](#frames) below to put the wheel on the axle.
 
 ## Frames
 
 The files use metres. All positions below are in millimetres, with x forward, y along the axle when the wheel points straight back, and z up.
 
-With DiffBot's current base and swivel joints and the wheel centred on this fork's axle, the tread ends **4.8 mm above the nominal ground plane**. This is a display model. The robot description determines placement, collision shapes and dynamics. Centring the wheel alone does not establish ground contact.
+This is a display model. The robot description determines its placement, collision shapes and dynamics.
 
 ![The caster from above and from the side, with the base's frame, the four standoffs and the three meshes' names](../docs/images/frames/swivel_caster_25mm.png)
 
-In the top view, trace the four mounting bores from the base origin at the red dot. The standoff centres in the base frame are (x, y) = (−12.75, ±14.75) and (+10.75, ±14.75). In the side view, follow the height from the open standoff ends through the plate to the axle. The base and fork share the bearing datum z = 0. The chosen mounting datum at the open ends is z = +15 mm. The measured standoff length and overall height then put the plate top at +5 mm and the lowest point of the tread at −30 mm.
+The base's origin, the red dot, lies on the swivel axis. In the top view, trace the four mounting bores around it. The standoff centres are at x = ±11.75 and y = ±14.75. In the side view, follow the height from the open standoff ends through the plate to the axle. The base and fork share the bearing datum z = 0. The chosen mounting datum at the open ends is z = +15 mm. The measured standoff length and overall height then put the plate top at +5 mm and the lowest point of the tread at −30 mm.
 
 | Mesh | Origin and attachment | Motion |
 |---|---|---|
-| `swivel_caster_25mm_base` | The swivel axis passes through (−1, 0, 0) at the bearing datum. The race cap and lower kingpin head extend below z = 0. | Fixed to the chassis |
-| `swivel_caster_25mm_wheel_support` | (−1, 0, 0) in the base frame, on the swivel axis at the fork's height datum | Swivels about z |
-| `swivel_caster_25mm_wheel` | Axle centre at (−14.3, 0, −17.25) in the fork frame, or (−15.3, 0, −17.25) in the base frame with the wheel straight back | Rolls about y |
+| `swivel_caster_25mm_base` | On the swivel axis at the bearing datum, midway between the four standoffs. The race cap and lower kingpin head extend below z = 0. | Fixed to the chassis |
+| `swivel_caster_25mm_wheel_support` | The same point as the base's origin | Swivels about z |
+| `swivel_caster_25mm_wheel` | Axle centre at (−14.3, 0, −17.25) in the fork frame | Rolls about y |
 
-### DiffBot joint offsets
+### DiffBot's joints
 
-DiffBot's [caster macro](https://github.com/ros-mobile-robots/diffbot/blob/1e8955fdf66a927ebd4aa87968d1153fb5774cd2/diffbot_description/urdf/include/diffbot_caster_macro.urdf.xacro) and [caster configuration](https://github.com/ros-mobile-robots/diffbot/blob/1e8955fdf66a927ebd4aa87968d1153fb5774cd2/diffbot_description/config/diffbot/caster_wheel.yaml) place the robot's own caster meshes.
-
-- `rear_caster_base_joint` places `rear_caster_base_link` 76 mm behind and 4.5 mm above `chassis_link`. Its visual origin is 20 mm below the link.
-- `rear_caster_rotation_joint` places `rear_caster_rotation_link` 77 mm behind `chassis_link` at the same height as `rear_caster_base_link`. Its visual origin is also 20 mm below the link. The 1 mm difference along x puts the swivel axis at x = −1 in the base mesh.
-- `rear_caster_wheel_joint` places `rear_caster_wheel_link` 16 mm behind and 40 mm below the rotation link. The wheel visual is centred at that link's origin, 20 mm below the fork mesh origin. With this fork, the wheel centre would be **1.7 mm behind and 2.75 mm below the modelled axle**.
-
-To centre the wheel on this axle with the two −20 mm visual offsets and zero wheel visual offset, the wheel joint would need to be at (−14.3, 0, −37.25) mm relative to the rotation link. The 37.25 mm combines the fork visual offset and the 17.25 mm drop to the axle.
-
-The [footprint and chassis joints](https://github.com/ros-mobile-robots/diffbot/blob/1e8955fdf66a927ebd4aa87968d1153fb5774cd2/diffbot_description/urdf/include/common_macros.urdf.xacro#L197-L270) and [front wheel settings](https://github.com/ros-mobile-robots/diffbot/blob/1e8955fdf66a927ebd4aa87968d1153fb5774cd2/diffbot_description/config/diffbot/front_wheel.yaml) put `chassis_link` at 33.3 − (−17) = 50.3 mm above `base_footprint`. Adding the swivel joint height and subtracting the drop to the aligned wheel centre and the radius gives 50.3 + 4.5 − 37.25 − 12.75 = 4.8 mm.
+DiffBot's robot description doesn't use this model yet. The joints in its [caster configuration](https://github.com/ros-mobile-robots/diffbot/blob/1e8955fdf66a927ebd4aa87968d1153fb5774cd2/diffbot_description/config/diffbot/caster_wheel.yaml) belong to other meshes and don't fit this one. Both the base's and the fork's joint are attached to the chassis. The base's joint lies 1 mm in front of the fork's, while both origins of this model lie on the swivel axis. The [caster macro](https://github.com/ros-mobile-robots/diffbot/blob/1e8955fdf66a927ebd4aa87968d1153fb5774cd2/diffbot_description/urdf/include/diffbot_caster_macro.urdf.xacro) draws the base and the fork 20 mm below their links, and the wheel's joint lies 16 mm behind and 40 mm below the fork's link. This would put the wheel 1.7 mm behind and 2.75 mm below this fork's axle.
 
 ## Measurements
 
@@ -84,7 +74,7 @@ A small turn of the fork changes the span to the middle of the tread very little
 | Bearing section and single ball race | The section through a similar caster in [Tente 1430POI032P60-38X32](https://cdn.tente.com/datasheets/1430POI032P60_38X32_en.pdf) guides the internal layout. |
 | Fork flare, plain cut edges and balls beneath the plate | Product views of similar casters from [Adafruit](https://www.adafruit.com/product/2942) and [Bits & Parts](https://www.bitsandparts.nl/en/caster-wheel-swivel-wheel-for-robot-smart-cars-cars-nylon-p100105) |
 | Plate thickness | [Electrokit](https://www.electrokit.com/en/stodhjul-25mm) lists 1.3 mm for a similar plate. This is an estimate for DiffBot's plate. |
-| Joint and visual origins | [DiffBot joint offsets](#diffbot-joint-offsets) |
+| Origins of the base and the fork | Choice: the [swivel axis](#frames) |
 
 ## Simplified or estimated
 

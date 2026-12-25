@@ -9,7 +9,6 @@ mesh_export.Model objects. `python3 -m generators` writes all meshes and meshes/
 # The parts in the order of the manifest and the README. Each name is a module in this
 # package, a folder in meshes/ and a page in provenance/.
 PARTS = (
-    'swivel_caster_30mm',
     'swivel_caster_25mm',
     'rplidar_a2',
     'rplidar_a1',
