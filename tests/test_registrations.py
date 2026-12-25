@@ -37,16 +37,15 @@ class RegistrationsTest(unittest.TestCase):
         """Compare render_frames.FIGURES with the generators' parts: the same names."""
         self.assertEqual(sorted(render_frames.FIGURES), sorted(PARTS))
 
-    def test_caster_view_puts_the_fork_on_the_swivel_axis_and_the_wheel_on_the_axle(self) -> None:
+    def test_caster_view_puts_the_fork_at_the_bases_origin_and_the_wheel_on_the_axle(self) -> None:
         """Check the three COLLADA files and their offsets in metres from the base."""
         base, fork, wheel = render_parts.PARTS['swivel_caster_25mm'].placements
 
         self.assertEqual([base.path, fork.path, wheel.path],
                          [f'swivel_caster_25mm/{mesh}.dae' for mesh in caster.FRAMES])
         self.assertEqual(base.offset, (0.0, 0.0, 0.0))
-        self.assertEqual(fork.offset, (caster.SWIVEL_AXIS_X / 1000, 0.0, 0.0))
-        self.assertEqual(wheel.offset, ((caster.SWIVEL_AXIS_X + caster.AXLE_X) / 1000, 0.0,
-                                        caster.AXLE_Z / 1000))
+        self.assertEqual(fork.offset, (0.0, 0.0, 0.0))
+        self.assertEqual(wheel.offset, (caster.AXLE_X / 1000, 0.0, caster.AXLE_Z / 1000))
 
     def test_caster_figure_marks_the_standoff_tops_and_names_the_three_meshes(self) -> None:
         """Check the four bore centres, the mounting plane and the labels in the base frame."""
@@ -54,8 +53,7 @@ class RegistrationsTest(unittest.TestCase):
         x, y = caster.PLATE_HOLES
         top = caster.STANDOFF_TOP_Z
 
-        self.assertCountEqual(figure.holes, [(caster.SWIVEL_AXIS_X + dx, dy, top)
-                                             for dx in (-x, x) for dy in (-y, y)])
+        self.assertCountEqual(figure.holes, [(dx, dy, top) for dx in (-x, x) for dy in (-y, y)])
         plane, = figure.planes
         self.assertEqual(plane.normal, render_frames.Z_AXIS)
         self.assertEqual(plane.position, top)

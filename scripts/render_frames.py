@@ -126,19 +126,16 @@ def caster_figure() -> FrameFigure:
     """Mark the standoffs and label the three meshes in the caster's base frame."""
     caster = swivel_caster_25mm
     top = caster.STANDOFF_TOP_Z
-    swivel_x = caster.SWIVEL_AXIS_X
     hole_x, hole_y = caster.PLATE_HOLES
-    holes = [(swivel_x + x_sign * hole_x, y_sign * hole_y, top)
-             for x_sign in (-1, 1) for y_sign in (-1, 1)]
-    axle_x = swivel_x + caster.AXLE_X
+    holes = [(x_sign * hole_x, y_sign * hole_y, top) for x_sign in (-1, 1) for y_sign in (-1, 1)]
     # Where each label's line ends, on a place of its own mesh that the side view shows: the
     # base at half the height of the front standoff on the viewer's side, the fork on an arm
     # between the cup and the axle, the wheel on its white side below the axle, clear of the
     # arm and of the axle's rivet
-    on_base = (swivel_x + hole_x, -hole_y, top - caster.STANDOFF_LENGTH / 2)
-    on_fork = ((swivel_x + axle_x) / 2, 0.0, 0.35 * caster.AXLE_Z)
+    on_base = (hole_x, -hole_y, top - caster.STANDOFF_LENGTH / 2)
+    on_fork = (caster.AXLE_X / 2, 0.0, 0.35 * caster.AXLE_Z)
     below_axle = 0.55 * caster.WHEEL_RADIUS
-    on_wheel = (axle_x - below_axle, 0.0, caster.AXLE_Z - below_axle)
+    on_wheel = (caster.AXLE_X - below_axle, 0.0, caster.AXLE_Z - below_axle)
     return FrameFigure(
         (TOP_VIEW, SIDE_VIEW), holes,
         [Plane(f"standoffs' tops, z = +{top:g} mm", Z_AXIS, top)],

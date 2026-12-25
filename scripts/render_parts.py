@@ -60,14 +60,13 @@ class PartView(NamedTuple):
 
 
 def caster_view() -> PartView:
-    """Place the fork on the swivel axis and the wheel on the axle in the base frame."""
+    """Place the fork at the base's origin and the wheel on the axle."""
     caster = swivel_caster_25mm
-    swivel_x = caster.SWIVEL_AXIS_X * MM_TO_M
-    axle_x = (caster.SWIVEL_AXIS_X + caster.AXLE_X) * MM_TO_M
+    axle_x = caster.AXLE_X * MM_TO_M
     axle_z = caster.AXLE_Z * MM_TO_M
     placements = [
         Placement('swivel_caster_25mm/swivel_caster_25mm_base.dae'),
-        Placement('swivel_caster_25mm/swivel_caster_25mm_wheel_support.dae', (swivel_x, 0.0, 0.0)),
+        Placement('swivel_caster_25mm/swivel_caster_25mm_wheel_support.dae'),
         Placement('swivel_caster_25mm/swivel_caster_25mm_wheel.dae', (axle_x, 0.0, axle_z))]
     return PartView('Swivel caster', placements, -60.0, 15.0)
 

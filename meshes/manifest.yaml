@@ -14,35 +14,35 @@ parts:
     provenance: provenance/swivel_caster_25mm.md
     meshes:
       swivel_caster_25mm_base:
-        frame: "Base of the 25 mm caster. The bearing datum is at z = 0. The standoffs end at the mounting plane z = +15 mm. The swivel axis is at x = -1 mm, y = 0."
+        frame: "Base of the 25 mm caster. The bearing datum is at z = 0. The standoffs end at the mounting plane z = +15 mm. The swivel axis is at x = y = 0, midway between the standoffs."
         sub_parts: [plate, standoffs]
         materials: [steel, brass]
         files:
           swivel_caster_25mm/swivel_caster_25mm_base.stl:
-            sha256: d8fb585358930aee5cfc7359ee9c7b0f1d83663851f762bfcdb6ee59c366a3d2
-            bytes: 1471884
+            sha256: a402f1f3ca3bb5bb35e5faef9aca8ac70925d32617523acad2660663d127f9a0
+            bytes: 1609684
             units: metre
             up_axis: "Z"
-            triangles: 29436
-            bounding_box_min: [-0.016935, -0.019060, -0.003300]
-            bounding_box_max: [0.014935, 0.019060, 0.015000]
+            triangles: 32192
+            bounding_box_min: [-0.015935, -0.019060, -0.003300]
+            bounding_box_max: [0.015935, 0.019060, 0.015000]
             license_file: swivel_caster_25mm/swivel_caster_25mm_base.stl.license
           swivel_caster_25mm/swivel_caster_25mm_base.dae:
-            sha256: f9944375c32e1823a5a8d37423a4ea5c0198c576ae287414554d2f9ea361dbe4
-            bytes: 1913706
+            sha256: ec1df88ad0b8319cea72379c98cefb5af12365fa79f144400aa45750aa67fbce
+            bytes: 2087748
             units: metre
             up_axis: "Z"
-            triangles: 29436
-            bounding_box_min: [-0.016935, -0.019060, -0.003300]
-            bounding_box_max: [0.014935, 0.019060, 0.015000]
+            triangles: 32192
+            bounding_box_min: [-0.015935, -0.019060, -0.003300]
+            bounding_box_max: [0.015935, 0.019060, 0.015000]
           swivel_caster_25mm/swivel_caster_25mm_base.glb:
-            sha256: bd98f5bc68a797a46ecd43421c9d05aea31a7e20554a5d1fe3a1cc3520168bcb
-            bytes: 601272
+            sha256: 1c3d7970e168db50b3de6a470b5031455e17c20b2299296d00aa78af19ac323d
+            bytes: 651096
             units: metre
             up_axis: "Y (the root node turns the Z-up vertex data)"
-            triangles: 29436
-            bounding_box_min: [-0.016935, -0.019060, -0.003300]
-            bounding_box_max: [0.014935, 0.019060, 0.015000]
+            triangles: 32192
+            bounding_box_min: [-0.015935, -0.019060, -0.003300]
+            bounding_box_max: [0.015935, 0.019060, 0.015000]
             license_file: swivel_caster_25mm/swivel_caster_25mm_base.glb.license
       swivel_caster_25mm_wheel_support:
         frame: "Fork of the 25 mm caster. The swivel axis is at x = y = 0, the bearing datum at z = 0. The axle runs along y at x = -14.3 mm (estimated), z = -17.25 mm."
