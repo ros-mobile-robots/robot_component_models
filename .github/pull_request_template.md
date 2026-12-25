@@ -4,7 +4,7 @@
 
 <!-- What this changes in the models or the package, and why. The description becomes the commit message. -->
 
-<!-- If you change a mesh, also raise the version in package.xml and add a section to CHANGELOG.rst (see CONTRIBUTING.md). A change that moves a mesh's frame gets a new file name. -->
+<!-- If you change a mesh, also add a line to the section "Forthcoming" of CHANGELOG.rst (see CONTRIBUTING.md). Name there the old and the new position of a moved origin or attachment point, the old and the new direction of turned axes, the old and the new name of a renamed file, and the path of a removed file. -->
 
 ## Sources
 

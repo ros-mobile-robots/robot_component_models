@@ -13,7 +13,7 @@ Find your change in this list. Each line says what to run or check, and links th
     2. Change the generator and regenerate the meshes ([After a change to a generator](#after-a-change-to-a-generator)).
     3. The two regeneration checks, the millimetre checks, the mesh check, the unit tests, flake8 and mypy pass ([Check a checkout](#check-a-checkout)).
     4. Load the mesh in a robot's model and look at the robot in RViz and Gazebo. Say in the pull request what you saw.
-    5. The part's provenance page, the README's parts table, the version and the changelog are up to date ([Things that are easy to get wrong](#things-that-are-easy-to-get-wrong)).
+    5. The part's provenance page, the README's parts table and the changelog are up to date ([Things that are easy to get wrong](#things-that-are-easy-to-get-wrong)).
 - **New logic in a generator, the shared code or a script:** the change brings a check of its own, and a fix brings a check that fails without the fix ([Code](#code)).
 - **A branch you only want to verify:** run the checks, and never the regeneration ([Check a checkout](#check-a-checkout)).
 - **A new part, the shared code, a new check, CI or the development setup:** the documentation pull request is planned with the change ([Documentation](#documentation)).
@@ -132,9 +132,9 @@ head_height = SCREW_HEAD.height
 ## Things that are easy to get wrong
 
 - **Units:** generators work in millimetres, and the files in `meshes/` are written in metres. Only `--millimetre-collada` writes files in millimetres, and only into a new folder outside `meshes/`.
-- **A mesh's frame is a contract:** a change that moves a mesh's origin, turns its axes, changes its units or moves an attachment point gets a new file name. The old file stays.
+- **A mesh's frame:** a robot's joints depend on it. A change that moves a mesh's origin, turns its axes or moves an attachment point gets a line in the changelog, with the old and the new position or direction. The file name stays while the package is in beta ([README, Versioning](README.md#versioning)).
 - **Sources:** read "Modelling a part from its sources" in CONTRIBUTING.md before you touch a generator.
-- **Versions:** raise the version in `package.xml` and add a section to `CHANGELOG.rst`. A pull request that only changes the guides or the README keeps the version. Don't create tags.
+- **Versions:** keep the version in `package.xml` while the package is in beta, and add a line per change to the section "Forthcoming" of `CHANGELOG.rst`. A pull request that only changes the guides or the README needs no line. Don't create tags.
 - **CI's job names:** the default branch requires each job of `.github/workflows/ci.yml` as a check by the job's name, such as "Regenerate meshes" or "ROS noetic, catkin". A change that renames or removes a job, also through the `name` of an entry in the ROS job's matrix, can't be merged into the default branch while the required checks still list the old name. List each old name with its new name, or its removal, in the pull request. Before the change reaches the default branch, a maintainer updates the required checks in the repository's settings and confirms that each new check has passed.
 
 ## Commits and pull requests

@@ -62,7 +62,7 @@ Each STL file is closed and consistently oriented. The base's balls are separate
 
 ## Simplified or estimated
 
-- The trail is the distance from the swivel axis back to the axle. This model uses the 16 mm joint offset. The [Tente datasheet](#sources) gives 11 mm for a similar caster. At the [assumed wheel and plate sizes](#sources), [Joy-IT's product photo](https://joy-it.net/en/products/robot05) suggests about 11 ± 2 mm. A different axle position requires a new mesh name.
+- The trail is the distance from the swivel axis back to the axle. This model uses the 16 mm joint offset. The [Tente datasheet](#sources) gives 11 mm for a similar caster. At the [assumed wheel and plate sizes](#sources), [Joy-IT's product photo](https://joy-it.net/en/products/robot05) suggests about 11 ± 2 mm.
 - The plate underside stands 3.7 mm above the fork's cup. The chosen 3.35 mm bulge leaves a narrow gap above the cup.
 - The balls form one row of 12 spheres, Ø3.2 mm. The plate's arch and the cup's ball track are smooth revolved sheets. The race cap is a revolved profile with sharp steps.
 - The standoffs' M3 internal thread is a smooth blind bore of the tapping diameter (2.5 mm, 3 mm deep), without a thread profile.

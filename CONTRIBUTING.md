@@ -81,9 +81,9 @@ Before you open the pull request, write the files once more in CI's generator en
 
 **License lines:** every new text file starts with the two SPDX lines `SPDX-FileCopyrightText: 2026 ROS Mobile Robots` and `SPDX-License-Identifier: BSD-3-Clause`, in the file's comment syntax. The generators write these lines into each COLLADA file and the manifest, and into a `<file>.license` next to each STL and glTF file.
 
-**File names:** a change that moves a mesh's origin, turns its axes, changes its units or moves an attachment point, such as mounting holes or an axle, gets a new file name. The old file stays, so the robots that use it keep working. Other changes keep the file name.
+**File names:** while the package is in beta, a mesh keeps its file name when a change moves its origin, turns its axes or moves an attachment point, such as mounting holes or an axle. Say so in the changelog, with the old and the new position or direction. A renamed file is listed with both names, a removed one with its path. From version 2.0.0 on, such a change gets a new file name ([README, Versioning](README.md#versioning)).
 
-**Versions:** raise the version in `package.xml` and add a section to [`CHANGELOG.rst`](CHANGELOG.rst) with a line per change. Raise the first number when a file is removed or renamed, the second when files are added or a mesh changes, the third for fixes that leave the meshes as they are. A pull request that only changes the guides or the README keeps the version. After the merge, a maintainer tags the merge commit with the version, for example `1.1.0`.
+**Versions:** while the package is in beta, the version in `package.xml` stays, and no commit gets a tag. Add a line per change to the section "Forthcoming" of [`CHANGELOG.rst`](CHANGELOG.rst). A pull request that only changes the guides or the README needs no line. A maintainer raises the version to 2.0.0 and tags it when the beta ends.
 
 ## Run CI's checks locally
 
