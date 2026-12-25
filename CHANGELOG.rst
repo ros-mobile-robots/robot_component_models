@@ -7,6 +7,9 @@ Forthcoming
 * The package is in beta until version 2.0.0. Until then, a change can move a mesh's origin, turn
   its axes, move an attachment point, or rename or remove a file without a new version. This
   section lists each such change
+* Removed ``swivel_caster_30mm`` (``meshes/swivel_caster_30mm/``), an estimate of DiffBot's caster
+  from before it was measured. ``swivel_caster_25mm`` models the measured caster. It has another
+  wheel radius, other mounting holes and other joints, see its table of frames
 
 1.1.0 (2026-12-21)
 ------------------

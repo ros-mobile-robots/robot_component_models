@@ -15,7 +15,6 @@ import argparse
 import math
 import os
 import sys
-from types import ModuleType
 from typing import Dict
 from typing import List
 from typing import NamedTuple
@@ -35,7 +34,6 @@ if not __package__:
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from generators import swivel_caster_25mm
-from generators import swivel_caster_30mm
 from generators.mesh_export import MM_TO_M
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -61,22 +59,21 @@ class PartView(NamedTuple):
     elevation: float
 
 
-def caster_view(caster: ModuleType, caption: str) -> PartView:
+def caster_view() -> PartView:
     """Place the fork on the swivel axis and the wheel on the axle in the base frame."""
-    name = caster.__name__.rsplit('.', 1)[-1]
+    caster = swivel_caster_25mm
     swivel_x = caster.SWIVEL_AXIS_X * MM_TO_M
     axle_x = (caster.SWIVEL_AXIS_X + caster.AXLE_X) * MM_TO_M
     axle_z = caster.AXLE_Z * MM_TO_M
     placements = [
-        Placement(f'{name}/{name}_base.dae'),
-        Placement(f'{name}/{name}_wheel_support.dae', (swivel_x, 0.0, 0.0)),
-        Placement(f'{name}/{name}_wheel.dae', (axle_x, 0.0, axle_z))]
-    return PartView(caption, placements, -60.0, 15.0)
+        Placement('swivel_caster_25mm/swivel_caster_25mm_base.dae'),
+        Placement('swivel_caster_25mm/swivel_caster_25mm_wheel_support.dae', (swivel_x, 0.0, 0.0)),
+        Placement('swivel_caster_25mm/swivel_caster_25mm_wheel.dae', (axle_x, 0.0, axle_z))]
+    return PartView('Swivel caster', placements, -60.0, 15.0)
 
 
 PARTS: Dict[str, PartView] = {
-    'swivel_caster_30mm': caster_view(swivel_caster_30mm, '30 mm caster'),
-    'swivel_caster_25mm': caster_view(swivel_caster_25mm, '25 mm caster'),
+    'swivel_caster_25mm': caster_view(),
     'rplidar_a2': PartView('Laser scanner (RPLIDAR A2 size)',
                            [Placement('rplidar_a2/rplidar_a2.dae')], 25.0, 22.0),
     'rplidar_a1': PartView('Laser scanner (RPLIDAR A1 size)',
@@ -110,8 +107,8 @@ OVERVIEW_ROWS = [
     [('jetson_nano_dev_kit_b01', 180.0), ('raspberry_pi_4b', 180.0),
      ('breadboard_400_point', 90.0), ('tt_motor_wheel_65mm', 180.0),
      ('dg01d_e_gearmotor', 180.0)],
-    [('raspberry_pi_camera_v2', -90.0), ('teensy_4_0', 0.0), ('swivel_caster_30mm', -30.0),
-     ('swivel_caster_25mm', -30.0), ('rplidar_a2', -90.0), ('rplidar_a1', 55.0)],
+    [('raspberry_pi_camera_v2', -90.0), ('teensy_4_0', 0.0), ('swivel_caster_25mm', -30.0),
+     ('rplidar_a2', -90.0), ('rplidar_a1', 55.0)],
 ]
 
 

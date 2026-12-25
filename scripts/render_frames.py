@@ -16,11 +16,9 @@ checked in CI: other graphics drivers give slightly different pixels.
 Usage, from the repository's root: python3 -m scripts.render_frames [--out DIR]
 """
 import argparse
-import functools
 import math
 import os
 import sys
-from types import ModuleType
 from typing import Callable
 from typing import Dict
 from typing import List
@@ -44,7 +42,6 @@ from generators import raspberry_pi_camera_v2
 from generators import rplidar_a1
 from generators import rplidar_a2
 from generators import swivel_caster_25mm
-from generators import swivel_caster_30mm
 from generators import teensy_4_0
 from generators import tt_motor_wheel_65mm
 from scripts.render_parts import actor
@@ -125,9 +122,9 @@ PORT_VIEW = View('From the port side, +y towards the viewer', (-1.0, 0.0, 0.0), 
 # ---------------------------------------------------------------------------------------------
 # Each part's mounting holes and planes, from its generator's parameters
 # ---------------------------------------------------------------------------------------------
-def caster_figure(caster: ModuleType, base_label_offset: Tuple[int, int]) -> FrameFigure:
+def caster_figure() -> FrameFigure:
     """Mark the standoffs and label the three meshes in the caster's base frame."""
-    name = caster.__name__.rsplit('.', 1)[-1]
+    caster = swivel_caster_25mm
     top = caster.STANDOFF_TOP_Z
     swivel_x = caster.SWIVEL_AXIS_X
     hole_x, hole_y = caster.PLATE_HOLES
@@ -145,9 +142,10 @@ def caster_figure(caster: ModuleType, base_label_offset: Tuple[int, int]) -> Fra
     return FrameFigure(
         (TOP_VIEW, SIDE_VIEW), holes,
         [Plane(f"standoffs' tops, z = +{top:g} mm", Z_AXIS, top)],
-        [Label(f'{name}_base', on_base, base_label_offset),
-         Label(f'{name}_wheel_support', on_fork, (22, 4)),
-         Label(f'{name}_wheel', on_wheel, (26, 18))])
+        # Above the mounting plane, the base's label clears the leader on the front standoff
+        [Label('swivel_caster_25mm_base', on_base, (-56, -70)),
+         Label('swivel_caster_25mm_wheel_support', on_fork, (22, 4)),
+         Label('swivel_caster_25mm_wheel', on_wheel, (26, 18))])
 
 
 def scanner_figure() -> FrameFigure:
@@ -274,9 +272,7 @@ def gearmotor_figure() -> FrameFigure:
 
 
 FIGURES: Dict[str, Callable[[], FrameFigure]] = {
-    'swivel_caster_30mm': functools.partial(caster_figure, swivel_caster_30mm, (10, -6)),
-    # Above the mounting plane, the label clears the leader on the front standoff.
-    'swivel_caster_25mm': functools.partial(caster_figure, swivel_caster_25mm, (-56, -70)),
+    'swivel_caster_25mm': caster_figure,
     'rplidar_a2': scanner_figure,
     'rplidar_a1': scanner_a1_figure,
     'raspberry_pi_4b': raspberry_pi_figure,

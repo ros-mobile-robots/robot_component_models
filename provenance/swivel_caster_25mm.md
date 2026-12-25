@@ -4,8 +4,6 @@
 
 The model's nominal wheel size is 25 mm. The [generator](../generators/swivel_caster_25mm.py) uses the **measured tread diameter of 25.5 mm**. The caster stands 45 mm from the open ends of the brass standoffs to the bottom of the tread. Both dimensions were measured with a caliper on DiffBot's caster, off the robot.
 
-The [30 mm caster](swivel_caster_30mm.md) is an earlier estimate made before the caster was measured. Its wheel radius comes from the 15 mm value in DiffBot's [`caster_wheel.yaml`](https://github.com/ros-mobile-robots/diffbot/blob/1e8955fdf66a927ebd4aa87968d1153fb5774cd2/diffbot_description/config/diffbot/caster_wheel.yaml).
-
 The [measurements](#measurements) set the wheel radius, axle height, mounting pattern and space between the arms. The model estimates the [trail](#trail) from the span to the back of the tread. Use the [mesh offsets](#frames) below to put the wheel on the axle.
 
 ## Frames
