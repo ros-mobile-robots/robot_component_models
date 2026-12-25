@@ -2,6 +2,12 @@
 Changelog for package robot_component_models
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* The package is in beta until version 2.0.0. Until then, a change can move a mesh's origin, turn
+  its axes, move an attachment point, or rename or remove a file without a new version. This
+  section lists each such change
+
 1.1.0 (2026-12-21)
 ------------------
 * A display model of the DG01D-E gear motor with its hall encoder, the motor of DiffBot and

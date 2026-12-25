@@ -6,6 +6,8 @@ Display models of off-the-shelf robot components, such as a laser scanner, singl
 
 ![All parts at their real size](docs/images/all_parts.png)
 
+The package is in beta. Until version 2.0.0, a mesh's origin or its file name can still change ([Versioning](#versioning)).
+
 These are display models for visualisation in RViz, Gazebo and web viewers. They aren't manufacturing designs. Robot assembly, joints, collision shapes and inertias belong in each robot's description package.
 
 ## Parts
@@ -52,7 +54,7 @@ The package installs data and its documentation: `meshes/` with the manifest, `p
        version: 1.1.0
    ```
 
-   Releases are tagged with their version. Pin a release's tag as the `version`, as in the example. A released file keeps its frame (see [Versioning](#versioning)).
+   Pin a tag as the `version`, as in the example, or the full SHA of a commit. The files at a tag or a commit never change. Read this README, the manifest and the provenance pages at the revision you pinned, because they describe the files of that revision. A newer commit can move a mesh's origin or rename a file while the package is in beta (see [Versioning](#versioning)).
 
 3. Import, build and source the workspace. In ROS 1 Noetic:
 
@@ -84,7 +86,11 @@ The package installs data and its documentation: `meshes/` with the manifest, `p
 
    Each command prints the file's path. The next section shows this file in a URDF.
 
-`vcs import --skip-existing` doesn't move an existing checkout to a new tag. To update one, run `git fetch --tags && git checkout <tag>` in `src/robot_component_models`.
+To take a newer revision:
+
+1. Compare the [changelog](CHANGELOG.rst) at your pin with the one at the newer revision. Apply the changes in between to your robot's URDF: the moved origins, the turned axes, the moved attachment points, the new file names and the files that are gone.
+2. Write the newer tag or the full SHA of the newer commit into the `.repos` file.
+3. Import, build and source the workspace again, as in step 3 above. Leave out the option `--skip-existing` of `vcs import`, because it keeps the old checkout. If the newer revision renames or removes files, delete the package's build and install folders first. Otherwise the old files can stay in the install folder, and a wrong path in your URDF keeps working on your PC.
 
 ## Using the meshes in a URDF
 
@@ -213,9 +219,16 @@ Names are lowercase snake_case and name the product. A part's folder, generator 
 
 ### Versioning
 
-A released file keeps its frame, units and attachment points. A change that moves the origin, turns the axes, changes the units or moves an attachment point, such as mounting holes or an axle, gets a **new file name**. The old file stays, so robots that use it don't change. A change that keeps all of these keeps the file name, even if the bounding box grows with a finer detail. The manifest then shows the new checksum and bounding box.
+The package is in beta until version 2.0.0, which follows when the robot descriptions of DiffBot and Remo both load meshes from this package. Until then, the version in `package.xml` stays at 1.1.0, there are no new tags, and a change on `main` can:
 
-The version follows [Semantic Versioning](https://semver.org): the first number rises when a file is removed or renamed, the second when files are added or changed, the third for fixes that leave the meshes as they are.
+- move a mesh's origin, turn its axes or move an attachment point under the same file name
+- rename or remove a file
+
+The section "Forthcoming" of the [changelog](CHANGELOG.rst) lists these changes. Read it before you pin a newer commit, and change the joints and the file names in your robot's model to match.
+
+From version 2.0.0 on, a released file keeps its frame, units and attachment points. A change that moves the origin, turns the axes, changes the units or moves an attachment point, such as mounting holes or an axle, gets a **new file name**. The old file stays, so robots that use it don't change. A change that keeps all of these keeps the file name, even if the bounding box grows with a finer detail. The manifest then shows the new checksum and bounding box.
+
+From then on, the version also follows [Semantic Versioning](https://semver.org): the first number rises when a file is removed or renamed, the second when files are added or changed, the third for fixes that leave the meshes as they are.
 
 ## Regenerating the meshes
 
